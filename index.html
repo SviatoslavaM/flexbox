@@ -52,11 +52,38 @@ pre b{color:#ffb38f}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
 .pager a{padding:10px 16px;border-radius:10px;background:var(--main);color:#fff;text-decoration:none;font-weight:600}
 .pager a.ghost{background:var(--card);color:var(--main);border:1.5px solid var(--main)}
+.wst .it,.wmini .it{flex:0 1 auto;width:88px;margin:8px}
+.wmini .it{width:42px;height:28px;margin:4px;font-size:.8rem;border-radius:6px}
+.wst .it:nth-child(5n+1),.wmini .it:nth-child(5n+1){background:#5b4de0}
+.wst .it:nth-child(5n+2),.wmini .it:nth-child(5n+2){background:#e0507a}
+.wst .it:nth-child(5n+3),.wmini .it:nth-child(5n+3){background:#ff7a45}
+.wst .it:nth-child(5n+4),.wmini .it:nth-child(5n+4){background:#1fa98a}
+.wst .it:nth-child(5n),.wmini .it:nth-child(5n){background:#3b8be8}
+.rng{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;color:var(--muted)}
+.rng input{flex:1;min-width:140px;accent-color:var(--main)}
+.ex h3{margin:0 0 4px;font-size:1.05rem;color:var(--main)}
+.ex p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.ex pre{margin-top:10px}
+.mock{border:1.5px dashed var(--line);border-radius:10px;padding:10px;background:var(--box);width:var(--w,100%);max-width:100%;overflow:hidden;transition:width .3s}
+.mock .w{display:flex;flex-wrap:wrap;gap:8px}
+.lnk{padding:6px 14px;border-radius:8px;background:var(--main);color:#fff;font-size:.9rem}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem}
+.prod{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px;font-size:.9rem}
+.prod .pic{height:54px;border-radius:6px;margin-bottom:4px}
+.prod span{color:var(--cross);font-weight:700}
+.g{flex:1 1 80px;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.dot{width:40px;height:40px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center}
+.pg{min-width:34px;height:34px;border-radius:8px;background:var(--card);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem}
+.pg.on{background:var(--main);border-color:var(--main);color:#fff}
+.tile{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.9rem}
+.tile b{display:block}
+.mock input{flex:1 1 130px;min-width:0;font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--text)}
+.send{flex:1 1 100px;font:inherit;border:0;border-radius:8px;background:var(--cross);color:#fff;font-weight:600;padding:8px 12px}
 </style>
 </head>
 <body>
 <header><div class="hin"><span class="logo">CSS довідник · Flexbox</span>
-<nav id="nav"><a href="#display">1. display: flex</a><a href="#justify">2. justify-content</a><a href="#direction">3. flex-direction</a><a href="#align">4. align-items</a></nav></div></header>
+<nav id="nav"><a href="#display">1. display: flex</a><a href="#justify">2. justify-content</a><a href="#direction">3. flex-direction</a><a href="#align">4. align-items</a><a href="#wrap">5. flex-wrap</a><a href="#examples">6. flex-wrap на сайтах</a></nav></div></header>
 <main>
 
 <section id="p-display">
@@ -78,7 +105,7 @@ pre b{color:#ffb38f}
 <div class="card"><h2>Запам’ятай</h2>
 <p>1. Пишемо <code>display: flex</code> <strong>батьку</strong>, а не дітям.</p>
 <p>2. За замовчуванням елементи вишиковуються <strong>в ряд зліва направо</strong>.</p>
-<p style="margin:0">3. Далі керуємо розташуванням: <code>justify-content</code>, <code>flex-direction</code> і <code>align-items</code>.</p></div>
+<p style="margin:0">3. Далі керуємо розташуванням: <code>justify-content</code>, <code>flex-direction</code>, <code>align-items</code> і <code>flex-wrap</code>.</p></div>
 <div class="pager"><span></span><a href="#justify">Далі: justify-content →</a></div>
 </section>
 
@@ -131,7 +158,42 @@ pre b{color:#ffb38f}
 <div class="card"><h2>Запам’ятай</h2>
 <p><code>justify-content</code> — вирівнює по <strong class="m-t">головній</strong> осі.</p>
 <p style="margin:0"><code>align-items</code> — вирівнює по <strong class="x-t">поперечній</strong> осі.</p></div>
-<div class="pager"><a class="ghost" href="#direction">← flex-direction</a><a href="#display">До початку ↺</a></div>
+<div class="pager"><a class="ghost" href="#direction">← flex-direction</a><a href="#wrap">Далі: flex-wrap →</a></div>
+</section>
+
+<section id="p-wrap">
+<h1>Властивість <code>flex-wrap</code></h1>
+<p class="sub">Дозволяє flex-елементам <strong>переноситись на новий рядок</strong>, коли їм не вистачає місця в контейнері.</p>
+<div class="two">
+  <div class="card"><h2 class="m-t">Без переносу</h2>За замовчуванням усі елементи намагаються вміститися в <strong>один рядок</strong> — навіть якщо їх дуже багато.</div>
+  <div class="card"><h2 class="x-t">З переносом</h2>З <code>flex-wrap: wrap</code> елементи, що не вмістилися, переходять на <strong>наступний рядок</strong>.</div>
+</div>
+<div class="card">
+  <div class="btns c" id="w-tabs"></div>
+  <div class="btns"><span style="color:var(--muted)">Елементів:</span><button id="w-minus">−</button><b id="w-cnt">7</b><button id="w-plus">+</button></div>
+  <div class="rng"><span>Ширина контейнера:</span><input type="range" id="w-rng" min="30" max="100" value="60"><b id="w-pct">60%</b></div>
+  <div class="stage wst" id="w-stage"></div>
+  <pre id="w-code"></pre>
+  <div class="info" id="w-info"></div>
+</div>
+<h2>Порівняння всіх значень</h2>
+<div class="grid" id="w-grid"></div>
+<p class="sub" style="margin-top:10px">Зменшуй ширину контейнера повзунком — і дивись, коли саме елементи починають переноситись.</p>
+<div class="card"><h2>Запам’ятай</h2>
+<p>1. <code>flex-wrap</code> пишемо <strong>батьку</strong>, разом із <code>display: flex</code>.</p>
+<p>2. За замовчуванням — <code>nowrap</code>: усе в одному рядку, елементи стискаються, а потім вилазять за межі.</p>
+<p>3. <code>wrap</code> — переносить зверху вниз. <code>wrap-reverse</code> — нові рядки з’являються <strong>над</strong> попередніми.</p>
+<p style="margin:0">4. Є скорочений запис: <code>flex-flow: row wrap;</code> — це <code>flex-direction</code> і <code>flex-wrap</code> разом.</p></div>
+<div class="pager"><a class="ghost" href="#align">← align-items</a><a href="#examples">Далі: flex-wrap на сайтах →</a></div>
+</section>
+
+<section id="p-examples">
+<h1><code>flex-wrap</code> на справжніх сайтах</h1>
+<p class="sub">Вісім типових місць, де без <code>flex-wrap: wrap</code> верстка б «поїхала». Змінюй ширину екрана й дивись, як елементи переносяться.</p>
+<div class="card"><div class="lbl">Ширина «екрана» для всіх прикладів</div><div class="btns" id="x-w" style="margin:0"></div></div>
+<div id="x-list"></div>
+<p class="sub">У прикладах також є <code>gap</code> — відстань між елементами, і <code>flex: 1 1 130px</code> — картка може рости й стискатися, але не вужча за 130px. Про це ми поговоримо окремо.</p>
+<div class="pager"><a class="ghost" href="#wrap">← flex-wrap</a><a href="#display">До початку ↺</a></div>
 </section>
 
 </main>
@@ -142,7 +204,7 @@ function btns(box,arr,onclick){arr.forEach(v=>{const b=document.createElement("b
 function mark(box,v){document.querySelectorAll("#"+box+" button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
 
 /* routing */
-const pages=["display","justify","direction","align"];
+const pages=["display","justify","direction","align","wrap","examples"];
 function route(){
   let h=location.hash.slice(1);if(!pages.includes(h))h="display";
   pages.forEach(p=>$("p-"+p).classList.toggle("on",p===h));
@@ -244,7 +306,61 @@ function ra(){
   $("a-code").innerHTML=`.container {\n  display: flex;\n  align-items: <b>${ai}</b>;\n}`;
   $("a-info").innerHTML=`<p><strong>${ai}</strong> — ${A[ai]}</p>`;
 }
-rd();rj();rf();ra();route();
+
+/* page 5 */
+const WV={
+"nowrap":"Усі елементи залишаються в <strong>одному рядку</strong> (значення за замовчуванням). Якщо місця мало, елементи стискаються, а коли стискатися вже нікуди — вилазять за межі контейнера.",
+"wrap":"Елементи, що не вмістилися, <strong>переносяться на новий рядок</strong>. Рядки йдуть зверху вниз.",
+"wrap-reverse":"Елементи теж переносяться, але нові рядки з’являються <strong>над</strong> попередніми: перший рядок опиняється внизу. Порядок елементів у рядку не змінюється."};
+let wv="nowrap",wn=7,ww=60;
+btns("w-tabs",Object.keys(WV),v=>{wv=v;rw()});
+$("w-plus").onclick=()=>{if(wn<14){wn++;rw()}};$("w-minus").onclick=()=>{if(wn>2){wn--;rw()}};
+$("w-rng").oninput=e=>{ww=+e.target.value;rw()};
+Object.keys(WV).forEach(k=>{const m=document.createElement("div");m.className="card mini";
+  m.innerHTML=`<h3>${k}</h3><div class="stage wmini" style="flex-wrap:${k}">${items(7)}</div>`;
+  m.onclick=()=>{wv=k;rw();window.scrollTo({top:0,behavior:"smooth"})};$("w-grid").appendChild(m)});
+function rw(){
+  mark("w-tabs",wv);const s=$("w-stage");s.style.flexWrap=wv;s.style.width=ww+"%";
+  if(s.children.length!==wn)s.innerHTML=items(wn);
+  $("w-cnt").textContent=wn;$("w-pct").textContent=ww+"%";
+  $("w-code").innerHTML=`.container {\n  display: flex;\n  flex-wrap: <b>${wv}</b>;\n}`;
+  $("w-info").innerHTML=`<p><strong>${wv}</strong> — ${WV[wv]}</p>`;
+}
+
+/* page 6 */
+const P=["#5b4de0","#e0507a","#ff7a45","#1fa98a","#3b8be8"];
+const mp=(a,f)=>a.map(f).join("");
+const base=(n,extra)=>`.${n} {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n${extra||""}}`;
+const X=[
+{t:"Меню в шапці сайту",d:"На вузькому екрані пункти меню переходять на другий рядок і не виходять за межі екрана.",c:base("menu"),
+ h:mp(["Головна","Каталог","Акції","Блог","Про нас","Контакти"],s=>`<span class="lnk">${s}</span>`)},
+{t:"Теги і категорії блогу",d:"Кількість тегів невідома заздалегідь — flex-wrap сам укладає їх у стільки рядків, скільки треба.",c:base("tags"),
+ h:mp(["HTML","CSS","JavaScript","Flexbox","Адаптивність","Git","Node.js","Figma"],s=>`<span class="chip">${s}</span>`)},
+{t:"Картки товарів в інтернет-магазині",d:"На комп’ютері — кілька карток у ряд, на телефоні — по одній-дві. Без медіазапитів!",
+ c:".products {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.product {\n  flex: 1 1 130px;\n}",st:"gap:12px",
+ h:mp([["Кросівки","1 299 ₴"],["Рюкзак","899 ₴"],["Кепка","349 ₴"],["Худі","1 099 ₴"],["Окуляри","599 ₴"],["Футболка","399 ₴"]],(a,i)=>`<div class="prod"><div class="pic" style="background:${P[i%5]}"></div><b>${a[0]}</b><span>${a[1]}</span></div>`)},
+{t:"Фотогалерея",d:"Фото рівномірно заповнюють рядок і переносяться, коли місця стає замало.",
+ c:".gallery {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.photo {\n  flex: 1 1 90px;\n}",st:"gap:6px",
+ h:mp(["🏔","🌊","🌲","🌆","🏖","🌅","🏰","🚠"],(e,i)=>`<div class="g" style="background:${P[i%5]}">${e}</div>`)},
+{t:"Іконки соцмереж у футері",d:"Іконки центруються, а на вузькому екрані акуратно переносяться на другий рядок.",
+ c:base("social","  justify-content: center;\n"),st:"justify-content:center",
+ h:mp(["📷","💬","▶️","🐦","🎵","✉️","📌","💼"],e=>`<span class="dot">${e}</span>`)},
+{t:"Пагінація (номери сторінок)",d:"Багато номерів сторінок не розтягують сайт у ширину, а переходять на новий рядок.",
+ c:base("pagination","  justify-content: center;\n"),st:"justify-content:center",
+ h:mp([1,2,3,4,5,6,7,8,9,10],n=>`<span class="pg${n===1?" on":""}">${n}</span>`)},
+{t:"Блок переваг",d:"Чотири блоки: на комп’ютері — в ряд, на планшеті — 2 × 2, на телефоні — стовпчиком.",
+ c:".features {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.feature {\n  flex: 1 1 140px;\n}",
+ h:mp([["🚚","Швидка доставка"],["💳","Зручна оплата"],["🔄","Повернення 14 днів"],["🎧","Підтримка 24/7"]],a=>`<div class="tile">${a[0]}<b>${a[1]}</b></div>`)},
+{t:"Рядок форми",d:"Поля форми стоять в один ряд, поки є місце. На телефоні кожне поле — на своєму рядку.",
+ c:".form {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.form input {\n  flex: 1 1 130px;\n}",
+ h:`<input placeholder="Ім’я"><input placeholder="Email"><input placeholder="Телефон"><button class="send">Надіслати</button>`}
+];
+$("x-list").innerHTML=X.map((e,i)=>`<div class="card ex"><h3>${i+1}. ${e.t}</h3><p>${e.d}</p><div class="mock"><div class="w" style="${e.st||""}">${e.h}</div></div><pre>${e.c.replace(/(flex-wrap: wrap;)/,"<b>$1</b>")}</pre></div>`).join("");
+const XW={"📱 Телефон":"280px","📟 Планшет":"480px","🖥 Комп’ютер":"100%"};
+let xw="🖥 Комп’ютер";
+btns("x-w",Object.keys(XW),v=>{xw=v;rx()});
+function rx(){mark("x-w",xw);$("x-list").style.setProperty("--w",XW[xw])}
+rd();rj();rf();ra();rw();rx();route();
 </script>
 </body>
 </html>
