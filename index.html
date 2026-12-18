@@ -79,11 +79,19 @@ pre b{color:#ffb38f}
 .tile b{display:block}
 .mock input{flex:1 1 130px;min-width:0;font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--text)}
 .send{flex:1 1 100px;font:inherit;border:0;border-radius:8px;background:var(--cross);color:#fff;font-weight:600;padding:8px 12px}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.prog div{height:100%;width:0;background:var(--main);transition:width .3s}
+.q-opt{display:block;width:100%;text-align:left;font:inherit;padding:10px 14px;margin:8px 0;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;transition:.15s}
+.q-opt:hover{border-color:var(--main)}
+.q-opt.good{border-color:#1fa98a;background:rgba(31,169,138,.18)}
+.q-opt.bad{border-color:#e0507a;background:rgba(224,80,122,.18)}
+.score{font-size:2.6rem;font-weight:800;color:var(--main)}
+.wr{padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
 </style>
 </head>
 <body>
 <header><div class="hin"><span class="logo">CSS довідник · Flexbox</span>
-<nav id="nav"><a href="#display">1. display: flex</a><a href="#justify">2. justify-content</a><a href="#direction">3. flex-direction</a><a href="#align">4. align-items</a><a href="#wrap">5. flex-wrap</a><a href="#examples">6. flex-wrap на сайтах</a></nav></div></header>
+<nav id="nav"><a href="#display">1. display: flex</a><a href="#justify">2. justify-content</a><a href="#direction">3. flex-direction</a><a href="#align">4. align-items</a><a href="#self">5. align-self</a><a href="#wrap">6. flex-wrap</a><a href="#flow">7. flex-flow</a><a href="#examples">8. flex-wrap на сайтах</a><a href="#test">9. Тест</a></nav></div></header>
 <main>
 
 <section id="p-display">
@@ -105,7 +113,7 @@ pre b{color:#ffb38f}
 <div class="card"><h2>Запам’ятай</h2>
 <p>1. Пишемо <code>display: flex</code> <strong>батьку</strong>, а не дітям.</p>
 <p>2. За замовчуванням елементи вишиковуються <strong>в ряд зліва направо</strong>.</p>
-<p style="margin:0">3. Далі керуємо розташуванням: <code>justify-content</code>, <code>flex-direction</code>, <code>align-items</code> і <code>flex-wrap</code>.</p></div>
+<p style="margin:0">3. Далі керуємо розташуванням: <code>justify-content</code>, <code>flex-direction</code>, <code>align-items</code>, <code>align-self</code>, <code>flex-wrap</code> і <code>flex-flow</code>.</p></div>
 <div class="pager"><span></span><a href="#justify">Далі: justify-content →</a></div>
 </section>
 
@@ -158,7 +166,33 @@ pre b{color:#ffb38f}
 <div class="card"><h2>Запам’ятай</h2>
 <p><code>justify-content</code> — вирівнює по <strong class="m-t">головній</strong> осі.</p>
 <p style="margin:0"><code>align-items</code> — вирівнює по <strong class="x-t">поперечній</strong> осі.</p></div>
-<div class="pager"><a class="ghost" href="#direction">← flex-direction</a><a href="#wrap">Далі: flex-wrap →</a></div>
+<div class="pager"><a class="ghost" href="#direction">← flex-direction</a><a href="#self">Далі: align-self →</a></div>
+</section>
+
+<section id="p-self">
+<h1>Властивість <code>align-self</code></h1>
+<p class="sub">Вирівнює <strong>один конкретний</strong> flex-елемент по поперечній осі й <strong>перекриває</strong> <code>align-items</code> контейнера.</p>
+<div class="two">
+  <div class="card"><h2 class="m-t"><code>align-items</code></h2>Пишемо <strong>контейнеру</strong>. Діє на <strong>всі</strong> елементи одразу.</div>
+  <div class="card"><h2 class="x-t"><code>align-self</code></h2>Пишемо <strong>самому елементу</strong>. Діє лише на <strong>нього</strong>.</div>
+</div>
+<div class="card">
+  <div class="lbl">Контейнер: align-items</div><div class="btns c" id="s-cont"></div>
+  <div class="lbl">Який елемент змінюємо</div><div class="btns c" id="s-item"></div>
+  <div class="lbl">Елемент: align-self</div><div class="btns c" id="s-val"></div>
+  <div class="stage tall" id="s-stage" style="height:250px"></div>
+  <pre id="s-code"></pre>
+  <div class="info" id="s-info"></div>
+</div>
+<h2>Порівняння всіх значень</h2>
+<p class="sub">У кожному контейнері <code>align-items: flex-start</code>, а <strong>елемент 2</strong> має власний <code>align-self</code>.</p>
+<div class="grid" id="s-grid"></div>
+<div class="card" style="margin-top:16px"><h2>Запам’ятай</h2>
+<p>1. <code>align-items</code> — для <strong>всіх</strong> елементів, пишемо в контейнері.</p>
+<p>2. <code>align-self</code> — для <strong>одного</strong> елемента, пишемо в самому елементі.</p>
+<p>3. <code>align-self</code> сильніший: він перекриває <code>align-items</code>.</p>
+<p style="margin:0">4. Значення <code>auto</code> (за замовчуванням) — елемент слухається <code>align-items</code>.</p></div>
+<div class="pager"><a class="ghost" href="#align">← align-items</a><a href="#wrap">Далі: flex-wrap →</a></div>
 </section>
 
 <section id="p-wrap">
@@ -184,7 +218,38 @@ pre b{color:#ffb38f}
 <p>2. За замовчуванням — <code>nowrap</code>: усе в одному рядку, елементи стискаються, а потім вилазять за межі.</p>
 <p>3. <code>wrap</code> — переносить зверху вниз. <code>wrap-reverse</code> — нові рядки з’являються <strong>над</strong> попередніми.</p>
 <p style="margin:0">4. Є скорочений запис: <code>flex-flow: row wrap;</code> — це <code>flex-direction</code> і <code>flex-wrap</code> разом.</p></div>
-<div class="pager"><a class="ghost" href="#align">← align-items</a><a href="#examples">Далі: flex-wrap на сайтах →</a></div>
+<div class="pager"><a class="ghost" href="#self">← align-self</a><a href="#flow">Далі: flex-flow →</a></div>
+</section>
+
+<section id="p-flow">
+<h1>Властивість <code>flex-flow</code></h1>
+<p class="sub">Скорочений запис: <code>flex-direction</code> і <code>flex-wrap</code> в <strong>одному рядку</strong>.</p>
+<div class="card">
+  <h2>Як це записується</h2>
+  <pre>flex-flow: <b>напрям</b> <b>перенос</b>;
+
+/* наприклад */
+flex-flow: row wrap;</pre>
+  <p style="margin:10px 0 0">Спочатку <code>flex-direction</code> (<code>row</code>, <code>column</code>…), потім <code>flex-wrap</code> (<code>nowrap</code>, <code>wrap</code>…). Можна вказати й одне значення: <code>flex-flow: wrap;</code> те саме, що <code>row wrap</code>.</p>
+</div>
+<div class="card">
+  <div class="lbl">flex-direction</div><div class="btns c" id="fl-dir"></div>
+  <div class="lbl">flex-wrap</div><div class="btns c" id="fl-wrap"></div>
+  <div class="btns"><span style="color:var(--muted)">Елементів:</span><button id="fl-minus">−</button><b id="fl-cnt">7</b><button id="fl-plus">+</button></div>
+  <div class="rng"><span>Ширина контейнера:</span><input type="range" id="fl-rng" min="30" max="100" value="60"><b id="fl-pct">60%</b></div>
+  <div class="stage wst" id="fl-stage" style="height:260px"></div>
+  <pre id="fl-code"></pre>
+  <div class="info" id="fl-info"></div>
+</div>
+<h2>Популярні поєднання</h2>
+<p class="sub">Натисни картку — і поєднання з’явиться у великому прикладі.</p>
+<div class="grid" id="fl-grid"></div>
+<div class="card" style="margin-top:16px"><h2>Запам’ятай</h2>
+<p>1. <code>flex-flow: row wrap;</code> = <code>flex-direction: row;</code> + <code>flex-wrap: wrap;</code>.</p>
+<p>2. Порядок завжди такий: <strong>спочатку напрям, потім перенос</strong>.</p>
+<p>3. За замовчуванням: <code>flex-flow: row nowrap;</code>.</p>
+<p style="margin:0">4. Для <code>column</code> перенос працює, лише якщо в контейнера задана <strong>висота</strong>: інакше він просто росте вниз.</p></div>
+<div class="pager"><a class="ghost" href="#wrap">← flex-wrap</a><a href="#examples">Далі: flex-wrap на сайтах →</a></div>
 </section>
 
 <section id="p-examples">
@@ -193,7 +258,21 @@ pre b{color:#ffb38f}
 <div class="card"><div class="lbl">Ширина «екрана» для всіх прикладів</div><div class="btns" id="x-w" style="margin:0"></div></div>
 <div id="x-list"></div>
 <p class="sub">У прикладах також є <code>gap</code> — відстань між елементами, і <code>flex: 1 1 130px</code> — картка може рости й стискатися, але не вужча за 130px. Про це ми поговоримо окремо.</p>
-<div class="pager"><a class="ghost" href="#wrap">← flex-wrap</a><a href="#display">До початку ↺</a></div>
+<div class="pager"><a class="ghost" href="#flow">← flex-flow</a><a href="#test">Далі: тест →</a></div>
+</section>
+<section id="p-test">
+<h1>Тест: властивості flex</h1>
+<p class="sub">16 питань про всі властивості довідника. Обирай відповідь — і одразу побачиш пояснення.</p>
+<div class="card" id="t-quiz">
+  <div class="prog"><div id="t-bar"></div></div>
+  <div style="display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem"><span id="t-num"></span><code id="t-tag"></code></div>
+  <h2 id="t-q" style="margin:10px 0"></h2>
+  <div id="t-opts"></div>
+  <div class="info" id="t-fb" style="display:none"></div>
+  <div class="btns" style="margin-top:12px"><button id="t-next" style="display:none"></button></div>
+</div>
+<div class="card" id="t-res" style="display:none"></div>
+<div class="pager"><a class="ghost" href="#examples">← flex-wrap на сайтах</a><a href="#display">До початку ↺</a></div>
 </section>
 
 </main>
@@ -204,7 +283,7 @@ function btns(box,arr,onclick){arr.forEach(v=>{const b=document.createElement("b
 function mark(box,v){document.querySelectorAll("#"+box+" button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
 
 /* routing */
-const pages=["display","justify","direction","align","wrap","examples"];
+const pages=["display","justify","direction","align","self","wrap","flow","examples","test"];
 function route(){
   let h=location.hash.slice(1);if(!pages.includes(h))h="display";
   pages.forEach(p=>$("p-"+p).classList.toggle("on",p===h));
@@ -307,6 +386,37 @@ function ra(){
   $("a-info").innerHTML=`<p><strong>${ai}</strong> — ${A[ai]}</p>`;
 }
 
+/* align-self */
+const SV={
+"auto":"Значення за замовчуванням: елемент бере вирівнювання з <code>align-items</code> контейнера.",
+"flex-start":"Елемент вирівнюється на <strong>початку</strong> поперечної осі, незалежно від <code>align-items</code>.",
+"flex-end":"Елемент вирівнюється <strong>наприкінці</strong> поперечної осі, незалежно від <code>align-items</code>.",
+"center":"Елемент вирівнюється по <strong>центру</strong> поперечної осі, незалежно від <code>align-items</code>.",
+"stretch":"Елемент <strong>розтягується</strong> на весь простір контейнера по поперечній осі. Працює, лише якщо в нього не задана висота.",
+"baseline":"Елемент вирівнюється за <strong>базовою лінією тексту</strong> разом з іншими baseline-елементами. Якщо такий елемент один, виглядає як <code>flex-start</code>."};
+let sIt=1,sVal="flex-end",sCont="flex-start";
+btns("s-cont",["flex-start","flex-end","center","stretch","baseline"],v=>{sCont=v;rs()});
+btns("s-item",["1","2","3"],v=>{sIt=+v-1;rs()});
+btns("s-val",Object.keys(SV),v=>{sVal=v;rs()});
+$("s-stage").insertAdjacentHTML("beforeend",aItems(false));
+Object.keys(SV).forEach(k=>{const m=document.createElement("div");m.className="card mini";
+  m.innerHTML=`<h3>${k}</h3><div class="stage" style="height:96px;padding:0 4px;align-items:flex-start">${aItems(true)}</div>`;
+  const it=m.querySelectorAll(".it")[1];it.style.alignSelf=k;if(k==="stretch")it.style.height="auto";
+  it.style.boxShadow="0 0 0 2px var(--cross)";
+  m.onclick=()=>{sVal=k;sIt=1;sCont="flex-start";rs();window.scrollTo({top:0,behavior:"smooth"})};$("s-grid").appendChild(m)});
+function rs(){
+  mark("s-cont",sCont);mark("s-item",String(sIt+1));mark("s-val",sVal);
+  const st=$("s-stage");st.style.alignItems=sCont;
+  st.querySelectorAll(".it").forEach((e,i)=>{
+    const own=i===sIt?sVal:"auto";
+    e.style.alignSelf=own;
+    e.style.height=(own==="auto"?sCont:own)==="stretch"?"auto":AH[i]+"px";
+    e.style.boxShadow=i===sIt?"0 0 0 3px var(--cross)":"none";
+  });
+  $("s-code").innerHTML=`.container {\n  display: flex;\n  align-items: ${sCont};\n}\n\n.item:nth-child(${sIt+1}) {\n  align-self: <b>${sVal}</b>;\n}`;
+  $("s-info").innerHTML=`<p><strong>${sVal}</strong> — ${SV[sVal]}</p>`;
+}
+
 /* page 5 */
 const WV={
 "nowrap":"Усі елементи залишаються в <strong>одному рядку</strong> (значення за замовчуванням). Якщо місця мало, елементи стискаються, а коли стискатися вже нікуди — вилазять за межі контейнера.",
@@ -325,6 +435,27 @@ function rw(){
   $("w-cnt").textContent=wn;$("w-pct").textContent=ww+"%";
   $("w-code").innerHTML=`.container {\n  display: flex;\n  flex-wrap: <b>${wv}</b>;\n}`;
   $("w-info").innerHTML=`<p><strong>${wv}</strong> — ${WV[wv]}</p>`;
+}
+
+/* flex-flow */
+const FD={"row":"елементи йдуть <strong>зліва направо</strong>","row-reverse":"елементи йдуть <strong>справа наліво</strong>","column":"елементи йдуть <strong>зверху вниз</strong>","column-reverse":"елементи йдуть <strong>знизу вгору</strong>"};
+const FW={"nowrap":"усе в <strong>одній лінії</strong>, без переносу","wrap":"нові лінії додаються <strong>далі</strong> по поперечній осі","wrap-reverse":"нові лінії додаються у <strong>зворотний бік</strong>"};
+let flD="row",flW="wrap",flN=7,flP=60;
+btns("fl-dir",Object.keys(FD),v=>{flD=v;rfl()});
+btns("fl-wrap",Object.keys(FW),v=>{flW=v;rfl()});
+$("fl-plus").onclick=()=>{if(flN<14){flN++;rfl()}};$("fl-minus").onclick=()=>{if(flN>2){flN--;rfl()}};
+$("fl-rng").oninput=e=>{flP=+e.target.value;rfl()};
+[["row","nowrap"],["row","wrap"],["row-reverse","wrap"],["column","nowrap"],["column","wrap"],["column-reverse","wrap-reverse"]].forEach(c=>{
+  const m=document.createElement("div");m.className="card mini";
+  m.innerHTML=`<h3>${c[0]} ${c[1]}</h3><div class="stage wmini" style="flex-flow:${c[0]} ${c[1]};height:130px">${items(7)}</div>`;
+  m.onclick=()=>{flD=c[0];flW=c[1];rfl();window.scrollTo({top:0,behavior:"smooth"})};$("fl-grid").appendChild(m)});
+function rfl(){
+  mark("fl-dir",flD);mark("fl-wrap",flW);
+  const st=$("fl-stage");st.style.flexFlow=flD+" "+flW;st.style.width=flP+"%";
+  if(st.children.length!==flN)st.innerHTML=items(flN);
+  $("fl-cnt").textContent=flN;$("fl-pct").textContent=flP+"%";
+  $("fl-code").innerHTML=`.container {\n  display: flex;\n  flex-flow: <b>${flD} ${flW}</b>;\n}\n\n/* те саме, що: */\nflex-direction: ${flD};\nflex-wrap: ${flW};`;
+  $("fl-info").innerHTML=`<p><strong>${flD}</strong> — ${FD[flD]}.</p><p style="margin:0"><strong>${flW}</strong> — ${FW[flW]}.</p>`;
 }
 
 /* page 6 */
@@ -360,7 +491,62 @@ const XW={"📱 Телефон":"280px","📟 Планшет":"480px","🖥 Ко
 let xw="🖥 Комп’ютер";
 btns("x-w",Object.keys(XW),v=>{xw=v;rx()});
 function rx(){mark("x-w",xw);$("x-list").style.setProperty("--w",XW[xw])}
-rd();rj();rf();ra();rw();rx();route();
+
+/* test */
+const Q=[
+["display","Що треба написати, щоб діти стали flex-елементами?",["<code>display: flex</code> — <strong>батьківському</strong> елементу","<code>display: flex</code> — кожному дочірньому елементу","<code>flex: display</code> — батьківському елементу","<code>position: flex</code> — батьківському елементу"],"<code>display: flex</code> пишемо контейнеру. Його прямі діти стають flex-елементами автоматично."],
+["display","Як flex-елементи розташовані за замовчуванням?",["В один ряд зліва направо","В один стовпчик зверху вниз","В один ряд справа наліво","Кожен на новому рядку"],"За замовчуванням діє <code>flex-direction: row</code> — елементи йдуть у ряд зліва направо."],
+["justify-content","Вздовж якої осі працює <code>justify-content</code>?",["Вздовж головної осі","Вздовж поперечної осі","Лише вздовж горизонталі","Лише вздовж вертикалі"],"<code>justify-content</code> працює по головній осі. Вона вертикальна, якщо <code>flex-direction: column</code>."],
+["justify-content","Що робить <code>justify-content: space-between</code>?",["Крайні елементи притискаються до країв, а вільний простір ділиться між елементами порівну","Усі елементи збираються по центру контейнера","Однакові відступи і між елементами, і по краях","Усі елементи притискаються до кінця головної осі"],"Перший елемент стоїть на початку, останній — у кінці, а решта простору розподіляється між ними."],
+["justify-content","Чим <code>space-evenly</code> відрізняється від <code>space-around</code>?",["У <code>space-evenly</code> усі відступи однакові, а в <code>space-around</code> по краях вони вдвічі менші","Нічим, це синоніми","<code>space-evenly</code> прибирає відступи по краях","<code>space-around</code> розтягує елементи на весь контейнер"],"У <code>space-around</code> відступ по краях — половина відстані між елементами."],
+["flex-direction","Яке значення розташує елементи в стовпчик знизу вгору?",["column-reverse","column","row-reverse","reverse-column"],"<code>column-reverse</code> — головна вісь вертикальна й спрямована знизу вгору."],
+["flex-direction","Що стає головною віссю при <code>flex-direction: column</code>?",["Вертикальна вісь","Горизонтальна вісь","Діагональ","Нічого, головна вісь завжди горизонтальна"],"Тоді <code>justify-content</code> працює по вертикалі, а <code>align-items</code> — по горизонталі."],
+["align-items","По якій осі вирівнює елементи <code>align-items</code>?",["По поперечній осі","По головній осі","По обох осях одразу","Лише по горизонталі"],"<code>align-items</code> працює по поперечній осі — перпендикулярній до головної."],
+["align-items","Як відцентрувати елемент і по горизонталі, і по вертикалі (напрям <code>row</code>, у контейнера є висота)?",["<code>justify-content: center;</code> і <code>align-items: center;</code>","Лише <code>justify-content: center;</code>","Лише <code>align-items: center;</code>","<code>align-self: center;</code> у контейнері"],"Одна властивість центрує тільки по своїй осі, тому для центру по обох осях потрібні дві."],
+["align-items","Чому <code>align-items: stretch</code> не розтягує елементи (напрям <code>row</code>)?",["У них задана фіксована висота","Бо stretch працює лише для column","Бо треба ще додати <code>flex-wrap</code>","Бо такого значення не існує"],"Розтягування можливе, лише якщо висота елементів не задана: <code>height: auto</code>."],
+["align-items","Яке значення вирівнює елементи за базовою лінією тексту?",["baseline","center","stretch","text-align"],"<code>baseline</code> ставить текст усередині елементів на одну лінію."],
+["align-self","Де пишемо <code>align-self</code>?",["У самого елемента, якого це стосується","У батьківському контейнері","В обох місцях обов’язково","У тегу body"],"<code>align-self</code> пишемо елементу, а <code>align-items</code> — контейнеру."],
+["align-self","Контейнер має <code>align-items: flex-start</code>, а в одного елемента <code>align-self: flex-end</code>. Де опиниться цей елемент?",["В кінці поперечної осі","На початку поперечної осі","По центру","Розтягнеться на весь контейнер"],"<code>align-self</code> сильніший і перекриває <code>align-items</code> для цього елемента."],
+["flex-wrap","Яке значення <code>flex-wrap</code> за замовчуванням?",["nowrap","wrap","wrap-reverse","auto"],"За замовчуванням усе в одному рядку: елементи стискаються, а потім вилазять за межі."],
+["flex-wrap","Що робить <code>flex-wrap: wrap-reverse</code>?",["Переносить елементи, а нові рядки з’являються над попередніми","Розвертає порядок елементів у рядку справа наліво","Забороняє перенос елементів","Стискає елементи, щоб усі вмістилися в один рядок"],"Перший рядок опиняється внизу, наступні — вище. Порядок у самому рядку не змінюється."],
+["flex-flow","Чому дорівнює <code>flex-flow: column wrap;</code>?",["<code>flex-direction: column;</code> і <code>flex-wrap: wrap;</code>","<code>flex-direction: wrap;</code> і <code>flex-wrap: column;</code>","<code>justify-content: column;</code> і <code>align-items: wrap;</code>","<code>flex-wrap: column;</code> і <code>align-items: wrap;</code>"],"Порядок завжди такий: спочатку напрям, потім перенос."]
+];
+const LK={"display":"display","justify-content":"justify","flex-direction":"direction","align-items":"align","align-self":"self","flex-wrap":"wrap","flex-flow":"flow"};
+let qi=0,sc=0,wrong=[],locked=false;
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((m,n)=>m[0]-n[0]).map(x=>x[1]);
+function qStart(){qi=0;sc=0;wrong=[];$("t-res").style.display="none";$("t-quiz").style.display="block";qShow()}
+function qShow(){
+  const q=Q[qi];locked=false;
+  $("t-bar").style.width=(qi/Q.length*100)+"%";
+  $("t-num").textContent=`Питання ${qi+1} з ${Q.length}`;
+  $("t-tag").textContent=q[0];$("t-q").innerHTML=q[1];
+  $("t-opts").innerHTML="";
+  shuf(q[2].map((t,i)=>({t,ok:i===0}))).forEach(o=>{
+    const b=document.createElement("button");b.className="q-opt";b.innerHTML=o.t;b._ok=o.ok;
+    b.onclick=()=>qPick(b);$("t-opts").appendChild(b)});
+  $("t-fb").style.display="none";$("t-next").style.display="none";
+}
+function qPick(b){
+  if(locked)return;locked=true;
+  [...$("t-opts").children].forEach(x=>{x.style.pointerEvents="none";if(x._ok)x.classList.add("good")});
+  if(b._ok)sc++;else{b.classList.add("bad");wrong.push(qi)}
+  $("t-fb").innerHTML=(b._ok?"✅ <strong>Правильно!</strong> ":"❌ <strong>Не зовсім.</strong> ")+Q[qi][3];
+  $("t-fb").style.display="block";
+  const n=$("t-next");n.textContent=qi===Q.length-1?"Показати результат":"Далі →";n.style.display="";
+}
+$("t-next").onclick=()=>{qi++;qi>=Q.length?qEnd():qShow()};
+function qEnd(){
+  $("t-quiz").style.display="none";const r=$("t-res");r.style.display="block";
+  const pct=sc/Q.length*100;
+  const msg=pct>=90?"Чудово! Ти справжній flex-майстер 🏆":pct>=70?"Добре! Ще трохи — і буде ідеально 👍":pct>=50?"Непогано, але варто повторити кілька тем 📚":"Повтори довідник і спробуй ще раз 💪";
+  const tags=[...new Set(wrong.map(i=>Q[i][0]))];
+  r.innerHTML=`<div class="score">${sc} / ${Q.length}</div><p>${msg}</p>`+
+    (wrong.length?`<h2>Над чим попрацювати</h2>`+wrong.map(i=>`<div class="wr"><code>${Q[i][0]}</code> — ${Q[i][1]}<br><strong>Правильно:</strong> ${Q[i][2][0]}</div>`).join("")+`<p>Повтори розділи: ${tags.map(t=>`<a href="#${LK[t]}">${t}</a>`).join(", ")}</p>`:`<p>Жодної помилки! 🎉</p>`)+
+    `<div class="btns"><button id="t-again">Пройти ще раз</button></div>`;
+  $("t-again").onclick=qStart;
+}
+qStart();
+rd();rj();rf();ra();rs();rw();rfl();rx();route();
 </script>
 </body>
 </html>
